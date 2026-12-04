@@ -122,6 +122,120 @@ const char * const riscv_th_vediv[4] =
     "d1", "d2", "d4", "d8"
 };
 
+/* Xlrotbn, WDR registers.  */
+const char riscv_lowrisc_otbn_wdr_names_numeric[NWDR][NRC] =
+{
+  "w0",  "w1",  "w2",  "w3",  "w4",  "w5",  "w6",  "w7",
+  "w8",  "w9",  "w10", "w11", "w12", "w13", "w14", "w15",
+  "w16", "w17", "w18", "w19", "w20", "w21", "w22", "w23",
+  "w24", "w25", "w26", "w27", "w28", "w29", "w30", "w31"
+};
+
+/* Xlrotbn, WDR register quarters.  */
+const char riscv_lowrisc_otbn_wdr_q_names_numeric[NWDRQ][NRC] =
+{
+  "w0.0",  "w0.1",  "w0.2",  "w0.3",
+  "w1.0",  "w1.1",  "w1.2",  "w1.3",
+  "w2.0",  "w2.1",  "w2.2",  "w2.3",
+  "w3.0",  "w3.1",  "w3.2",  "w3.3",
+  "w4.0",  "w4.1",  "w4.2",  "w4.3",
+  "w5.0",  "w5.1",  "w5.2",  "w5.3",
+  "w6.0",  "w6.1",  "w6.2",  "w6.3",
+  "w7.0",  "w7.1",  "w7.2",  "w7.3",
+  "w8.0",  "w8.1",  "w8.2",  "w8.3",
+  "w9.0",  "w9.1",  "w9.2",  "w9.3",
+  "w10.0", "w10.1", "w10.2", "w10.3",
+  "w11.0", "w11.1", "w11.2", "w11.3",
+  "w12.0", "w12.1", "w12.2", "w12.3",
+  "w13.0", "w13.1", "w13.2", "w13.3",
+  "w14.0", "w14.1", "w14.2", "w14.3",
+  "w15.0", "w15.1", "w15.2", "w15.3",
+  "w16.0", "w16.1", "w16.2", "w16.3",
+  "w17.0", "w17.1", "w17.2", "w17.3",
+  "w18.0", "w18.1", "w18.2", "w18.3",
+  "w19.0", "w19.1", "w19.2", "w19.3",
+  "w20.0", "w20.1", "w20.2", "w20.3",
+  "w21.0", "w21.1", "w21.2", "w21.3",
+  "w22.0", "w22.1", "w22.2", "w22.3",
+  "w23.0", "w23.1", "w23.2", "w23.3",
+  "w24.0", "w24.1", "w24.2", "w24.3",
+  "w25.0", "w25.1", "w25.2", "w25.3",
+  "w26.0", "w26.1", "w26.2", "w26.3",
+  "w27.0", "w27.1", "w27.2", "w27.3",
+  "w28.0", "w28.1", "w28.2", "w28.3",
+  "w29.0", "w29.1", "w29.2", "w29.3",
+  "w30.0", "w30.1", "w30.2", "w30.3",
+  "w31.0", "w31.1", "w31.2", "w31.3",
+};
+
+/* Xlrotbn, WDR register halves.  */
+const char riscv_lowrisc_otbn_wdr_h_names_numeric[NWDRH][NRC] =
+{
+  "w0.L",  "w0.U",
+  "w1.L",  "w1.U",
+  "w2.L",  "w2.U",
+  "w3.L",  "w3.U",
+  "w4.L",  "w4.U",
+  "w5.L",  "w5.U",
+  "w6.L",  "w6.U",
+  "w7.L",  "w7.U",
+  "w8.L",  "w8.U",
+  "w9.L",  "w9.U",
+  "w10.L", "w10.U",
+  "w11.L", "w11.U",
+  "w12.L", "w12.U",
+  "w13.L", "w13.U",
+  "w14.L", "w14.U",
+  "w15.L", "w15.U",
+  "w16.L", "w16.U",
+  "w17.L", "w17.U",
+  "w18.L", "w18.U",
+  "w19.L", "w19.U",
+  "w20.L", "w20.U",
+  "w21.L", "w21.U",
+  "w22.L", "w22.U",
+  "w23.L", "w23.U",
+  "w24.L", "w24.U",
+  "w25.L", "w25.U",
+  "w26.L", "w26.U",
+  "w27.L", "w27.U",
+  "w28.L", "w28.U",
+  "w29.L", "w29.U",
+  "w30.L", "w30.U",
+  "w31.L", "w31.U",
+};
+
+/* Xlrotbn, flag groups.  */
+const char * const riscv_lowrisc_otbn_fg[2] =
+{
+  "FG0", "FG1"
+};
+
+/* Xlrotbn, WSRs.  */
+const char * const riscv_lowrisc_otbn_wsr[8] =
+{
+  "MOD", "RND", "URND", "ACC",
+  "KEY_S0_L", "KEY_S0_H", "KEY_S1_L", "KEY_S1_H",
+};
+
+/* Xlrotbn, flags.  */
+const char * const riscv_lowrisc_otbn_sel_fg[12] =
+{
+  "C", "M", "L", "Z",
+  "FG0.C", "FG0.M", "FG0.L", "FG0.Z",
+  "FG1.C", "FG1.M", "FG1.L", "FG1.Z",
+};
+
+const int riscv_lowrisc_otbn_sel_fg_to_group[12] =
+{
+  0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1,
+};
+
+const int riscv_lowrisc_otbn_sel_fg_to_flag[12] =
+{
+  0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3,
+};
+
 /* The FLI.[HSDQ] symbolic constants (NULL for numeric constant).  */
 const char * const riscv_fli_symval[32] =
 {
@@ -439,61 +553,61 @@ const struct riscv_opcode riscv_opcodes[] =
 
 /* Basic RVI instructions and aliases.  */
 {"unimp",       0, INSN_CLASS_C, "",          0, 0xffffU, match_opcode, INSN_ALIAS },
-{"unimp",       0, INSN_CLASS_I, "",          MATCH_CSRRW|(CSR_CYCLE << OP_SH_CSR), 0xffffffffU,  match_opcode, 0 }, /* csrw cycle, x0  */
+{"unimp",       0, INSN_CLASS_I_OR_XLROTBN, "", MATCH_CSRRW|(CSR_CYCLE << OP_SH_CSR), 0xffffffffU,  match_opcode, 0 }, /* csrw cycle, x0  */
 {"ebreak",      0, INSN_CLASS_C, "",          MATCH_C_EBREAK, MASK_C_EBREAK, match_opcode, INSN_ALIAS },
 {"ebreak",      0, INSN_CLASS_I, "",          MATCH_EBREAK, MASK_EBREAK, match_opcode, 0 },
 {"sbreak",      0, INSN_CLASS_C, "",          MATCH_C_EBREAK, MASK_C_EBREAK, match_opcode, INSN_ALIAS },
 {"sbreak",      0, INSN_CLASS_I, "",          MATCH_EBREAK, MASK_EBREAK, match_opcode, INSN_ALIAS },
 {"ret",         0, INSN_CLASS_C, "",          MATCH_C_JR|(X_RA << OP_SH_RD), MASK_C_JR|MASK_RD, match_opcode, INSN_ALIAS|INSN_BRANCH },
-{"ret",         0, INSN_CLASS_I, "",          MATCH_JALR|(X_RA << OP_SH_RS1), MASK_JALR|MASK_RD|MASK_RS1|MASK_IMM, match_opcode, INSN_ALIAS|INSN_BRANCH },
+{"ret",         0, INSN_CLASS_I_OR_XLROTBN, "", MATCH_JALR|(X_RA << OP_SH_RS1), MASK_JALR|MASK_RD|MASK_RS1|MASK_IMM, match_opcode, INSN_ALIAS|INSN_BRANCH },
 {"jr",          0, INSN_CLASS_C, "d",         MATCH_C_JR, MASK_C_JR, match_rd_nonzero, INSN_ALIAS|INSN_BRANCH },
-{"jr",          0, INSN_CLASS_I, "s",         MATCH_JALR, MASK_JALR|MASK_RD|MASK_IMM, match_opcode, INSN_ALIAS|INSN_BRANCH },
-{"jr",          0, INSN_CLASS_I, "o(s)",      MATCH_JALR, MASK_JALR|MASK_RD, match_opcode, INSN_ALIAS|INSN_BRANCH },
-{"jr",          0, INSN_CLASS_I, "s,j",       MATCH_JALR, MASK_JALR|MASK_RD, match_opcode, INSN_ALIAS|INSN_BRANCH },
+{"jr",          0, INSN_CLASS_I_OR_XLROTBN, "s",    MATCH_JALR, MASK_JALR|MASK_RD|MASK_IMM, match_opcode, INSN_ALIAS|INSN_BRANCH },
+{"jr",          0, INSN_CLASS_I_OR_XLROTBN, "o(s)", MATCH_JALR, MASK_JALR|MASK_RD, match_opcode, INSN_ALIAS|INSN_BRANCH },
+{"jr",          0, INSN_CLASS_I_OR_XLROTBN, "s,j",  MATCH_JALR, MASK_JALR|MASK_RD, match_opcode, INSN_ALIAS|INSN_BRANCH },
 {"jalr",        0, INSN_CLASS_C, "d",         MATCH_C_JALR, MASK_C_JALR, match_rd_nonzero, INSN_ALIAS|INSN_JSR },
-{"jalr",        0, INSN_CLASS_I, "s",         MATCH_JALR|(X_RA << OP_SH_RD), MASK_JALR|MASK_RD|MASK_IMM, match_opcode, INSN_ALIAS|INSN_JSR },
-{"jalr",        0, INSN_CLASS_I, "o(s)",      MATCH_JALR|(X_RA << OP_SH_RD), MASK_JALR|MASK_RD, match_opcode, INSN_ALIAS|INSN_JSR },
-{"jalr",        0, INSN_CLASS_I, "s,j",       MATCH_JALR|(X_RA << OP_SH_RD), MASK_JALR|MASK_RD, match_opcode, INSN_ALIAS|INSN_JSR },
-{"jalr",        0, INSN_CLASS_I, "d,s",       MATCH_JALR, MASK_JALR|MASK_IMM, match_opcode, INSN_ALIAS|INSN_JSR },
-{"jalr",        0, INSN_CLASS_I, "d,o(s)",    MATCH_JALR, MASK_JALR, match_opcode, INSN_JSR },
-{"jalr",        0, INSN_CLASS_I, "d,s,1",     MATCH_JALR, MASK_JALR|MASK_IMM, match_opcode, INSN_JSR },
-{"jalr",        0, INSN_CLASS_I, "d,s,j",     MATCH_JALR, MASK_JALR, match_opcode, INSN_JSR },
+{"jalr",        0, INSN_CLASS_I_OR_XLROTBN, "s",      MATCH_JALR|(X_RA << OP_SH_RD), MASK_JALR|MASK_RD|MASK_IMM, match_opcode, INSN_ALIAS|INSN_JSR },
+{"jalr",        0, INSN_CLASS_I_OR_XLROTBN, "o(s)",   MATCH_JALR|(X_RA << OP_SH_RD), MASK_JALR|MASK_RD, match_opcode, INSN_ALIAS|INSN_JSR },
+{"jalr",        0, INSN_CLASS_I_OR_XLROTBN, "s,j",    MATCH_JALR|(X_RA << OP_SH_RD), MASK_JALR|MASK_RD, match_opcode, INSN_ALIAS|INSN_JSR },
+{"jalr",        0, INSN_CLASS_I_OR_XLROTBN, "d,s",    MATCH_JALR, MASK_JALR|MASK_IMM, match_opcode, INSN_ALIAS|INSN_JSR },
+{"jalr",        0, INSN_CLASS_I_OR_XLROTBN, "d,o(s)", MATCH_JALR, MASK_JALR, match_opcode, INSN_JSR },
+{"jalr",        0, INSN_CLASS_I_OR_XLROTBN, "d,s,1",  MATCH_JALR, MASK_JALR|MASK_IMM, match_opcode, INSN_JSR },
+{"jalr",        0, INSN_CLASS_I_OR_XLROTBN, "d,s,j",  MATCH_JALR, MASK_JALR, match_opcode, INSN_JSR },
 {"j",           0, INSN_CLASS_C, "Ca",        MATCH_C_J, MASK_C_J, match_opcode, INSN_ALIAS|INSN_BRANCH },
-{"j",           0, INSN_CLASS_I, "a",         MATCH_JAL, MASK_JAL|MASK_RD, match_opcode, INSN_ALIAS|INSN_BRANCH },
+{"j",           0, INSN_CLASS_I_OR_XLROTBN, "a",      MATCH_JAL, MASK_JAL|MASK_RD, match_opcode, INSN_ALIAS|INSN_BRANCH },
 {"jal",        32, INSN_CLASS_C, "Ca",        MATCH_C_JAL, MASK_C_JAL, match_opcode, INSN_ALIAS|INSN_JSR },
-{"jal",         0, INSN_CLASS_I, "a",         MATCH_JAL|(X_RA << OP_SH_RD), MASK_JAL|MASK_RD, match_opcode, INSN_ALIAS|INSN_JSR },
-{"jal",         0, INSN_CLASS_I, "d,a",       MATCH_JAL, MASK_JAL, match_opcode, INSN_JSR },
+{"jal",         0, INSN_CLASS_I_OR_XLROTBN, "a",   MATCH_JAL|(X_RA << OP_SH_RD), MASK_JAL|MASK_RD, match_opcode, INSN_ALIAS|INSN_JSR },
+{"jal",         0, INSN_CLASS_I_OR_XLROTBN, "d,a", MATCH_JAL, MASK_JAL, match_opcode, INSN_JSR },
 {"call",        0, INSN_CLASS_I, "d,c",       (X_T1 << OP_SH_RS1), (int) M_CALL, NULL, INSN_MACRO },
 {"call",        0, INSN_CLASS_I, "c",         (X_RA << OP_SH_RS1)|(X_RA << OP_SH_RD), (int) M_CALL, NULL, INSN_MACRO },
 {"tail",        0, INSN_CLASS_ZICFILP, "c",   (X_T2 << OP_SH_RS1), (int) M_CALL, NULL, INSN_MACRO },
 {"tail",        0, INSN_CLASS_I, "c",         (X_T1 << OP_SH_RS1), (int) M_CALL, NULL, INSN_MACRO },
 {"jump",        0, INSN_CLASS_I, "c,s",       0, (int) M_CALL, match_rs1_nonzero, INSN_MACRO },
 {"nop",         0, INSN_CLASS_C, "",          MATCH_C_ADDI, 0xffff, match_opcode, INSN_ALIAS },
-{"nop",         0, INSN_CLASS_I, "",          MATCH_ADDI, MASK_ADDI|MASK_RD|MASK_RS1|MASK_IMM, match_opcode, INSN_ALIAS },
+{"nop",         0, INSN_CLASS_I_OR_XLROTBN, "", MATCH_ADDI, MASK_ADDI|MASK_RD|MASK_RS1|MASK_IMM, match_opcode, INSN_ALIAS },
 {"lui",         0, INSN_CLASS_C, "d,Cu",      MATCH_C_LUI, MASK_C_LUI, match_c_lui, INSN_ALIAS },
-{"lui",         0, INSN_CLASS_I, "d,u",       MATCH_LUI, MASK_LUI, match_opcode, 0 },
+{"lui",         0, INSN_CLASS_I_OR_XLROTBN, "d,u", MATCH_LUI, MASK_LUI, match_opcode, 0 },
 {"li",          0, INSN_CLASS_C, "d,Cv",      MATCH_C_LUI, MASK_C_LUI, match_c_lui, INSN_ALIAS },
 {"li",          0, INSN_CLASS_C, "d,Co",      MATCH_C_LI, MASK_C_LI, match_rd_nonzero, INSN_ALIAS },
-{"li",          0, INSN_CLASS_I, "d,j",       MATCH_ADDI, MASK_ADDI|MASK_RS1, match_opcode, INSN_ALIAS }, /* addi  */
-{"li",          0, INSN_CLASS_I, "d,I",       0, (int) M_LI,  NULL, INSN_MACRO },
+{"li",          0, INSN_CLASS_I_OR_XLROTBN, "d,j", MATCH_ADDI, MASK_ADDI|MASK_RS1, match_opcode, INSN_ALIAS }, /* addi  */
+{"li",          0, INSN_CLASS_I_OR_XLROTBN, "d,I", 0, (int) M_LI,  NULL, INSN_MACRO },
 {"mv",          0, INSN_CLASS_C, "d,CV",      MATCH_C_MV, MASK_C_MV, match_c_add, INSN_ALIAS },
-{"mv",          0, INSN_CLASS_I, "d,s",       MATCH_ADDI, MASK_ADDI|MASK_IMM, match_opcode, INSN_ALIAS },
+{"mv",          0, INSN_CLASS_I_OR_XLROTBN, "d,s", MATCH_ADDI, MASK_ADDI|MASK_IMM, match_opcode, INSN_ALIAS },
 {"move",        0, INSN_CLASS_C, "d,CV",      MATCH_C_MV, MASK_C_MV, match_c_add, INSN_ALIAS },
 {"move",        0, INSN_CLASS_I, "d,s",       MATCH_ADDI, MASK_ADDI|MASK_IMM, match_opcode, INSN_ALIAS },
 {"zext.b",      0, INSN_CLASS_ZCB, "Cs,Cw",   MATCH_C_ZEXT_B, MASK_C_ZEXT_B, match_opcode, INSN_ALIAS },
-{"zext.b",      0, INSN_CLASS_I, "d,s",       MATCH_ANDI|ENCODE_ITYPE_IMM (255), MASK_ANDI | MASK_IMM, match_opcode, INSN_ALIAS },
+{"zext.b",      0, INSN_CLASS_I_OR_XLROTBN, "d,s", MATCH_ANDI|ENCODE_ITYPE_IMM (255), MASK_ANDI | MASK_IMM, match_opcode, INSN_ALIAS },
 {"andi",        0, INSN_CLASS_ZCB, "Cs,Cw,Wcf",MATCH_C_ZEXT_B, MASK_C_ZEXT_B, match_opcode, INSN_ALIAS },
 {"andi",        0, INSN_CLASS_C, "Cs,Cw,Co",  MATCH_C_ANDI, MASK_C_ANDI, match_opcode, INSN_ALIAS },
-{"andi",        0, INSN_CLASS_I, "d,s,j",     MATCH_ANDI, MASK_ANDI, match_opcode, 0 },
+{"andi",        0, INSN_CLASS_I_OR_XLROTBN, "d,s,j", MATCH_ANDI, MASK_ANDI, match_opcode, 0 },
 {"and",         0, INSN_CLASS_C, "Cs,Cw,Ct",  MATCH_C_AND, MASK_C_AND, match_opcode, INSN_ALIAS },
 {"and",         0, INSN_CLASS_C, "Cs,Ct,Cw",  MATCH_C_AND, MASK_C_AND, match_opcode, INSN_ALIAS },
 {"and",         0, INSN_CLASS_C, "Cs,Cw,Co",  MATCH_C_ANDI, MASK_C_ANDI, match_opcode, INSN_ALIAS },
-{"and",         0, INSN_CLASS_I, "d,s,t",     MATCH_AND, MASK_AND, match_opcode, 0 },
-{"and",         0, INSN_CLASS_I, "d,s,j",     MATCH_ANDI, MASK_ANDI, match_opcode, INSN_ALIAS },
+{"and",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,t", MATCH_AND, MASK_AND, match_opcode, 0 },
+{"and",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,j", MATCH_ANDI, MASK_ANDI, match_opcode, INSN_ALIAS },
 {"beqz",        0, INSN_CLASS_C, "Cs,Cp",     MATCH_C_BEQZ, MASK_C_BEQZ, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
-{"beqz",        0, INSN_CLASS_I, "s,p",       MATCH_BEQ, MASK_BEQ|MASK_RS2, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
+{"beqz",        0, INSN_CLASS_I_OR_XLROTBN, "s,p",   MATCH_BEQ, MASK_BEQ|MASK_RS2, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
 {"beq",         0, INSN_CLASS_C, "Cs,Cz,Cp",  MATCH_C_BEQZ, MASK_C_BEQZ, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
-{"beq",         0, INSN_CLASS_I, "s,t,p",     MATCH_BEQ, MASK_BEQ, match_opcode, INSN_CONDBRANCH },
+{"beq",         0, INSN_CLASS_I_OR_XLROTBN, "s,t,p", MATCH_BEQ, MASK_BEQ, match_opcode, INSN_CONDBRANCH },
 {"blez",        0, INSN_CLASS_I, "t,p",       MATCH_BGE, MASK_BGE|MASK_RS1, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
 {"bgez",        0, INSN_CLASS_I, "s,p",       MATCH_BGE, MASK_BGE|MASK_RS2, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
 {"bge",         0, INSN_CLASS_I, "s,t,p",     MATCH_BGE, MASK_BGE, match_opcode, INSN_CONDBRANCH },
@@ -507,48 +621,48 @@ const struct riscv_opcode riscv_opcodes[] =
 {"bgt",         0, INSN_CLASS_I, "t,s,p",     MATCH_BLT, MASK_BLT, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
 {"bgtu",        0, INSN_CLASS_I, "t,s,p",     MATCH_BLTU, MASK_BLTU, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
 {"bnez",        0, INSN_CLASS_C, "Cs,Cp",     MATCH_C_BNEZ, MASK_C_BNEZ, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
-{"bnez",        0, INSN_CLASS_I, "s,p",       MATCH_BNE, MASK_BNE|MASK_RS2, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
+{"bnez",        0, INSN_CLASS_I_OR_XLROTBN, "s,p",   MATCH_BNE, MASK_BNE|MASK_RS2, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
 {"bne",         0, INSN_CLASS_C, "Cs,Cz,Cp",  MATCH_C_BNEZ, MASK_C_BNEZ, match_opcode, INSN_ALIAS|INSN_CONDBRANCH },
-{"bne",         0, INSN_CLASS_I, "s,t,p",     MATCH_BNE, MASK_BNE, match_opcode, INSN_CONDBRANCH },
+{"bne",         0, INSN_CLASS_I_OR_XLROTBN, "s,t,p", MATCH_BNE, MASK_BNE, match_opcode, INSN_CONDBRANCH },
 {"addi",        0, INSN_CLASS_C, "Ct,Cc,CK",  MATCH_C_ADDI4SPN, MASK_C_ADDI4SPN, match_c_addi4spn, INSN_ALIAS },
 {"addi",        0, INSN_CLASS_C, "d,CU,Cj",   MATCH_C_ADDI, MASK_C_ADDI, match_rd_nonzero, INSN_ALIAS },
 {"addi",        0, INSN_CLASS_C, "d,CU,z",    MATCH_C_NOP, MASK_C_ADDI|MASK_RVC_IMM, match_c_nop, INSN_ALIAS },
 {"addi",        0, INSN_CLASS_C, "Cc,Cc,CL",  MATCH_C_ADDI16SP, MASK_C_ADDI16SP, match_c_addi16sp, INSN_ALIAS },
 {"addi",        0, INSN_CLASS_C, "d,Cz,Co",   MATCH_C_LI, MASK_C_LI, match_rd_nonzero, INSN_ALIAS },
 {"addi",        0, INSN_CLASS_C, "d,CV,z",    MATCH_C_MV, MASK_C_MV, match_c_add, INSN_ALIAS },
-{"addi",        0, INSN_CLASS_I, "d,s,j",     MATCH_ADDI, MASK_ADDI, match_opcode, 0 },
+{"addi",        0, INSN_CLASS_I_OR_XLROTBN, "d,s,j", MATCH_ADDI, MASK_ADDI, match_opcode, 0 },
 {"add",         0, INSN_CLASS_C, "d,CU,CV",   MATCH_C_ADD, MASK_C_ADD, match_c_add, INSN_ALIAS },
 {"add",         0, INSN_CLASS_C, "d,CV,CU",   MATCH_C_ADD, MASK_C_ADD, match_c_add, INSN_ALIAS },
 {"add",         0, INSN_CLASS_C, "d,CU,Co",   MATCH_C_ADDI, MASK_C_ADDI, match_rd_nonzero, INSN_ALIAS },
 {"add",         0, INSN_CLASS_C, "Ct,Cc,CK",  MATCH_C_ADDI4SPN, MASK_C_ADDI4SPN, match_c_addi4spn, INSN_ALIAS },
 {"add",         0, INSN_CLASS_C, "Cc,Cc,CL",  MATCH_C_ADDI16SP, MASK_C_ADDI16SP, match_c_addi16sp, INSN_ALIAS },
 {"add",         0, INSN_CLASS_C, "d,Cz,CV",   MATCH_C_MV, MASK_C_MV, match_c_add, INSN_ALIAS },
-{"add",         0, INSN_CLASS_I, "d,s,t",     MATCH_ADD, MASK_ADD, match_opcode, 0 },
-{"add",         0, INSN_CLASS_I, "d,s,t,1",   MATCH_ADD, MASK_ADD, match_opcode, 0 },
-{"add",         0, INSN_CLASS_I, "d,s,j",     MATCH_ADDI, MASK_ADDI, match_opcode, INSN_ALIAS },
-{"la",          0, INSN_CLASS_I, "d,B",       0, (int) M_LA, match_rd_nonzero, INSN_MACRO },
+{"add",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,t",   MATCH_ADD, MASK_ADD, match_opcode, 0 },
+{"add",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,t,1", MATCH_ADD, MASK_ADD, match_opcode, 0 },
+{"add",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,j",   MATCH_ADDI, MASK_ADDI, match_opcode, INSN_ALIAS },
+{"la",          0, INSN_CLASS_I_OR_XLROTBN, "d,B",     0, (int) M_LA, match_rd_nonzero, INSN_MACRO },
 {"lla",         0, INSN_CLASS_I, "d,B",       0, (int) M_LLA, NULL, INSN_MACRO },
 {"lga",         0, INSN_CLASS_I, "d,B",       0, (int) M_LGA, match_rd_nonzero, INSN_MACRO },
 {"la.tls.gd",   0, INSN_CLASS_I, "d,A",       0, (int) M_LA_TLS_GD, NULL, INSN_MACRO },
 {"la.tls.ie",   0, INSN_CLASS_I, "d,A",       0, (int) M_LA_TLS_IE, match_rd_nonzero, INSN_MACRO },
-{"neg",         0, INSN_CLASS_I, "d,t",       MATCH_SUB, MASK_SUB|MASK_RS1, match_opcode, INSN_ALIAS }, /* sub 0  */
+{"neg",         0, INSN_CLASS_I_OR_XLROTBN, "d,t", MATCH_SUB, MASK_SUB|MASK_RS1, match_opcode, INSN_ALIAS }, /* sub 0  */
 {"slli",        0, INSN_CLASS_C, "d,CU,C>",   MATCH_C_SLLI, MASK_C_SLLI, match_slli_as_c_slli, INSN_ALIAS },
-{"slli",        0, INSN_CLASS_I, "d,s,>",     MATCH_SLLI, MASK_SLLI, match_opcode, 0 },
+{"slli",        0, INSN_CLASS_I_OR_XLROTBN, "d,s,>", MATCH_SLLI, MASK_SLLI, match_opcode, 0 },
 {"sll",         0, INSN_CLASS_C, "d,CU,C>",   MATCH_C_SLLI, MASK_C_SLLI, match_slli_as_c_slli, INSN_ALIAS },
-{"sll",         0, INSN_CLASS_I, "d,s,t",     MATCH_SLL, MASK_SLL, match_opcode, 0 },
-{"sll",         0, INSN_CLASS_I, "d,s,>",     MATCH_SLLI, MASK_SLLI, match_opcode, INSN_ALIAS },
+{"sll",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,t", MATCH_SLL, MASK_SLL, match_opcode, 0 },
+{"sll",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,>", MATCH_SLLI, MASK_SLLI, match_opcode, INSN_ALIAS },
 {"srli",        0, INSN_CLASS_C, "Cs,Cw,C>",  MATCH_C_SRLI, MASK_C_SRLI, match_srxi_as_c_srxi, INSN_ALIAS },
-{"srli",        0, INSN_CLASS_I, "d,s,>",     MATCH_SRLI, MASK_SRLI, match_opcode, 0 },
+{"srli",        0, INSN_CLASS_I_OR_XLROTBN, "d,s,>", MATCH_SRLI, MASK_SRLI, match_opcode, 0 },
 {"srl",         0, INSN_CLASS_C, "Cs,Cw,C>",  MATCH_C_SRLI, MASK_C_SRLI, match_srxi_as_c_srxi, INSN_ALIAS },
-{"srl",         0, INSN_CLASS_I, "d,s,t",     MATCH_SRL, MASK_SRL, match_opcode, 0 },
-{"srl",         0, INSN_CLASS_I, "d,s,>",     MATCH_SRLI, MASK_SRLI, match_opcode, INSN_ALIAS },
+{"srl",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,t", MATCH_SRL, MASK_SRL, match_opcode, 0 },
+{"srl",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,>", MATCH_SRLI, MASK_SRLI, match_opcode, INSN_ALIAS },
 {"srai",        0, INSN_CLASS_C, "Cs,Cw,C>",  MATCH_C_SRAI, MASK_C_SRAI, match_srxi_as_c_srxi, INSN_ALIAS },
-{"srai",        0, INSN_CLASS_I, "d,s,>",     MATCH_SRAI, MASK_SRAI, match_opcode, 0 },
+{"srai",        0, INSN_CLASS_I_OR_XLROTBN, "d,s,>", MATCH_SRAI, MASK_SRAI, match_opcode, 0 },
 {"sra",         0, INSN_CLASS_C, "Cs,Cw,C>",  MATCH_C_SRAI, MASK_C_SRAI, match_srxi_as_c_srxi, INSN_ALIAS },
-{"sra",         0, INSN_CLASS_I, "d,s,t",     MATCH_SRA, MASK_SRA, match_opcode, 0 },
-{"sra",         0, INSN_CLASS_I, "d,s,>",     MATCH_SRAI, MASK_SRAI, match_opcode, INSN_ALIAS },
+{"sra",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,t", MATCH_SRA, MASK_SRA, match_opcode, 0 },
+{"sra",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,>", MATCH_SRAI, MASK_SRAI, match_opcode, INSN_ALIAS },
 {"sub",         0, INSN_CLASS_C, "Cs,Cw,Ct",  MATCH_C_SUB, MASK_C_SUB, match_opcode, INSN_ALIAS },
-{"sub",         0, INSN_CLASS_I, "d,s,t",     MATCH_SUB, MASK_SUB, match_opcode, 0 },
+{"sub",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,t", MATCH_SUB, MASK_SUB, match_opcode, 0 },
 {"lb",          0, INSN_CLASS_I, "d,o(s)",    MATCH_LB, MASK_LB, match_opcode, INSN_DREF|INSN_1_BYTE },
 {"lb",          0, INSN_CLASS_I, "d,A",       0, (int) M_Lx, match_rd_nonzero, INSN_MACRO },
 {"lbu",         0, INSN_CLASS_ZCB, "Ct,Wcb(Cs)", MATCH_C_LBU, MASK_C_LBU, match_opcode, INSN_ALIAS|INSN_DREF|INSN_1_BYTE },
@@ -562,15 +676,15 @@ const struct riscv_opcode riscv_opcodes[] =
 {"lhu",         0, INSN_CLASS_I, "d,A",       0, (int) M_Lx, match_rd_nonzero, INSN_MACRO },
 {"lw",          0, INSN_CLASS_C, "d,Cm(Cc)",  MATCH_C_LWSP, MASK_C_LWSP, match_rd_nonzero, INSN_ALIAS|INSN_DREF|INSN_4_BYTE },
 {"lw",          0, INSN_CLASS_C, "Ct,Ck(Cs)", MATCH_C_LW, MASK_C_LW, match_opcode, INSN_ALIAS|INSN_DREF|INSN_4_BYTE },
-{"lw",          0, INSN_CLASS_I, "d,o(s)",    MATCH_LW, MASK_LW, match_opcode, INSN_DREF|INSN_4_BYTE },
-{"lw",          0, INSN_CLASS_I, "d,A",       0, (int) M_Lx, match_rd_nonzero, INSN_MACRO },
+{"lw",          0, INSN_CLASS_I_OR_XLROTBN, "d,o(s)", MATCH_LW, MASK_LW, match_opcode, INSN_DREF|INSN_4_BYTE },
+{"lw",          0, INSN_CLASS_I_OR_XLROTBN, "d,A",    0, (int) M_Lx, match_rd_nonzero, INSN_MACRO },
 {"not",         0, INSN_CLASS_ZCB,  "Cs,Cw",  MATCH_C_NOT, MASK_C_NOT, match_opcode, INSN_ALIAS },
-{"not",         0, INSN_CLASS_I, "d,s",       MATCH_XORI|MASK_IMM, MASK_XORI|MASK_IMM, match_opcode, INSN_ALIAS },
-{"ori",         0, INSN_CLASS_I, "d,s,j",     MATCH_ORI, MASK_ORI, match_opcode, 0 },
-{"or",          0, INSN_CLASS_I, "d,s,j",     MATCH_ORI, MASK_ORI, match_opcode, INSN_ALIAS },
+{"not",         0, INSN_CLASS_I_OR_XLROTBN, "d,s",   MATCH_XORI|MASK_IMM, MASK_XORI|MASK_IMM, match_opcode, INSN_ALIAS },
+{"ori",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,j", MATCH_ORI, MASK_ORI, match_opcode, 0 },
+{"or",          0, INSN_CLASS_I_OR_XLROTBN, "d,s,j", MATCH_ORI, MASK_ORI, match_opcode, INSN_ALIAS },
 {"or",          0, INSN_CLASS_C, "Cs,Cw,Ct",  MATCH_C_OR, MASK_C_OR, match_opcode, INSN_ALIAS },
 {"or",          0, INSN_CLASS_C, "Cs,Ct,Cw",  MATCH_C_OR, MASK_C_OR, match_opcode, INSN_ALIAS },
-{"or",          0, INSN_CLASS_I, "d,s,t",     MATCH_OR, MASK_OR, match_opcode, 0 },
+{"or",          0, INSN_CLASS_I_OR_XLROTBN, "d,s,t", MATCH_OR, MASK_OR, match_opcode, 0 },
 
 /* Zicfilp instructions.  */
 {"lpad",        0, INSN_CLASS_ZICFILP, "u",   MATCH_LPAD, MASK_LPAD, match_opcode, 0 },
@@ -596,8 +710,8 @@ const struct riscv_opcode riscv_opcodes[] =
 {"sh",          0, INSN_CLASS_I, "t,A,s",     0, (int) M_Sx_FSx, match_rs1_nonzero, INSN_MACRO },
 {"sw",          0, INSN_CLASS_C, "CV,CM(Cc)", MATCH_C_SWSP, MASK_C_SWSP, match_opcode, INSN_ALIAS|INSN_DREF|INSN_4_BYTE },
 {"sw",          0, INSN_CLASS_C, "Ct,Ck(Cs)", MATCH_C_SW, MASK_C_SW, match_opcode, INSN_ALIAS|INSN_DREF|INSN_4_BYTE },
-{"sw",          0, INSN_CLASS_I, "t,q(s)",    MATCH_SW, MASK_SW, match_opcode, INSN_DREF|INSN_4_BYTE },
-{"sw",          0, INSN_CLASS_I, "t,A,s",     0, (int) M_Sx_FSx, match_rs1_nonzero, INSN_MACRO },
+{"sw",          0, INSN_CLASS_I_OR_XLROTBN, "t,q(s)", MATCH_SW, MASK_SW, match_opcode, INSN_DREF|INSN_4_BYTE },
+{"sw",          0, INSN_CLASS_I_OR_XLROTBN, "t,A,s",  0, (int) M_Sx_FSx, match_rs1_nonzero, INSN_MACRO },
 {"fence",       0, INSN_CLASS_I, "",          MATCH_FENCE|MASK_PRED|MASK_SUCC, MASK_FENCE|MASK_RD|MASK_RS1|MASK_IMM, match_opcode, INSN_ALIAS },
 {"fence",       0, INSN_CLASS_I, "P,Q",       MATCH_FENCE, MASK_FENCE|MASK_RD|MASK_RS1|(MASK_IMM & ~MASK_PRED & ~MASK_SUCC), match_opcode, 0 },
 {"fence.i",     0, INSN_CLASS_ZIFENCEI, "",   MATCH_FENCE_I, MASK_FENCE|MASK_RD|MASK_RS1|MASK_IMM, match_opcode, 0 },
@@ -608,13 +722,13 @@ const struct riscv_opcode riscv_opcodes[] =
 {"rdcycleh",   32, INSN_CLASS_I, "d",         MATCH_RDCYCLEH, MASK_RDCYCLEH, match_opcode, INSN_ALIAS },
 {"rdinstreth", 32, INSN_CLASS_I, "d",         MATCH_RDINSTRETH, MASK_RDINSTRETH, match_opcode, INSN_ALIAS },
 {"rdtimeh",    32, INSN_CLASS_I, "d",         MATCH_RDTIMEH, MASK_RDTIMEH, match_opcode, INSN_ALIAS },
-{"ecall",       0, INSN_CLASS_I, "",          MATCH_SCALL, MASK_SCALL, match_opcode, 0 },
+{"ecall",       0, INSN_CLASS_I_OR_XLROTBN, "", MATCH_SCALL, MASK_SCALL, match_opcode, 0 },
 {"scall",       0, INSN_CLASS_I, "",          MATCH_SCALL, MASK_SCALL, match_opcode, 0 },
-{"xori",        0, INSN_CLASS_I, "d,s,j",     MATCH_XORI, MASK_XORI, match_opcode, 0 },
-{"xor",         0, INSN_CLASS_I, "d,s,j",     MATCH_XORI, MASK_XORI, match_opcode, INSN_ALIAS },
+{"xori",        0, INSN_CLASS_I_OR_XLROTBN, "d,s,j", MATCH_XORI, MASK_XORI, match_opcode, 0 },
+{"xor",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,j", MATCH_XORI, MASK_XORI, match_opcode, INSN_ALIAS },
 {"xor",         0, INSN_CLASS_C, "Cs,Cw,Ct",  MATCH_C_XOR, MASK_C_XOR, match_opcode, INSN_ALIAS },
 {"xor",         0, INSN_CLASS_C, "Cs,Ct,Cw",  MATCH_C_XOR, MASK_C_XOR, match_opcode, INSN_ALIAS },
-{"xor",         0, INSN_CLASS_I, "d,s,t",     MATCH_XOR, MASK_XOR, match_opcode, 0 },
+{"xor",         0, INSN_CLASS_I_OR_XLROTBN, "d,s,t", MATCH_XOR, MASK_XOR, match_opcode, 0 },
 {"lwu",        64, INSN_CLASS_I, "d,o(s)",    MATCH_LWU, MASK_LWU, match_opcode, INSN_DREF|INSN_4_BYTE },
 {"lwu",        64, INSN_CLASS_I, "d,A",       0, (int) M_Lx, match_rd_nonzero, INSN_MACRO },
 {"ld",         64, INSN_CLASS_C, "d,Cn(Cc)",  MATCH_C_LDSP, MASK_C_LDSP, match_rd_nonzero, INSN_ALIAS|INSN_DREF|INSN_8_BYTE },
@@ -2268,19 +2382,19 @@ const struct riscv_opcode riscv_opcodes[] =
 /* Supervisor instructions.  */
 {"csrr",       0, INSN_CLASS_ZICSR, "d,E",   MATCH_CSRRS, MASK_CSRRS|MASK_RS1, match_opcode, INSN_ALIAS },
 {"csrwi",      0, INSN_CLASS_ZICSR, "E,Z",   MATCH_CSRRWI, MASK_CSRRWI|MASK_RD, match_opcode, INSN_ALIAS },
-{"csrw",       0, INSN_CLASS_ZICSR, "E,s",   MATCH_CSRRW, MASK_CSRRW|MASK_RD, match_opcode, INSN_ALIAS },
+{"csrw",       0, INSN_CLASS_ZICSR_OR_XLROTBN, "E,s", MATCH_CSRRW, MASK_CSRRW|MASK_RD, match_opcode, INSN_ALIAS },
 {"csrw",       0, INSN_CLASS_ZICSR, "E,Z",   MATCH_CSRRWI, MASK_CSRRWI|MASK_RD, match_opcode, INSN_ALIAS },
 {"csrsi",      0, INSN_CLASS_ZICSR, "E,Z",   MATCH_CSRRSI, MASK_CSRRSI|MASK_RD, match_opcode, INSN_ALIAS },
-{"csrs",       0, INSN_CLASS_ZICSR, "E,s",   MATCH_CSRRS, MASK_CSRRS|MASK_RD, match_opcode, INSN_ALIAS },
+{"csrs",       0, INSN_CLASS_ZICSR_OR_XLROTBN, "E,s", MATCH_CSRRS, MASK_CSRRS|MASK_RD, match_opcode, INSN_ALIAS },
 {"csrs",       0, INSN_CLASS_ZICSR, "E,Z",   MATCH_CSRRSI, MASK_CSRRSI|MASK_RD, match_opcode, INSN_ALIAS },
 {"csrci",      0, INSN_CLASS_ZICSR, "E,Z",   MATCH_CSRRCI, MASK_CSRRCI|MASK_RD, match_opcode, INSN_ALIAS },
 {"csrc",       0, INSN_CLASS_ZICSR, "E,s",   MATCH_CSRRC, MASK_CSRRC|MASK_RD, match_opcode, INSN_ALIAS },
 {"csrc",       0, INSN_CLASS_ZICSR, "E,Z",   MATCH_CSRRCI, MASK_CSRRCI|MASK_RD, match_opcode, INSN_ALIAS },
 {"csrrwi",     0, INSN_CLASS_ZICSR, "d,E,Z", MATCH_CSRRWI, MASK_CSRRWI, match_opcode, 0 },
-{"csrrw",      0, INSN_CLASS_ZICSR, "d,E,s", MATCH_CSRRW, MASK_CSRRW, match_opcode, 0 },
+{"csrrw",      0, INSN_CLASS_ZICSR_OR_XLROTBN, "d,E,s", MATCH_CSRRW, MASK_CSRRW, match_opcode, 0 },
 {"csrrw",      0, INSN_CLASS_ZICSR, "d,E,Z", MATCH_CSRRWI, MASK_CSRRWI, match_opcode, INSN_ALIAS },
 {"csrrsi",     0, INSN_CLASS_ZICSR, "d,E,Z", MATCH_CSRRSI, MASK_CSRRSI, match_opcode, 0 },
-{"csrrs",      0, INSN_CLASS_ZICSR, "d,E,s", MATCH_CSRRS, MASK_CSRRS, match_opcode, 0 },
+{"csrrs",      0, INSN_CLASS_ZICSR_OR_XLROTBN, "d,E,s", MATCH_CSRRS, MASK_CSRRS, match_opcode, 0 },
 {"csrrs",      0, INSN_CLASS_ZICSR, "d,E,Z", MATCH_CSRRSI, MASK_CSRRSI, match_opcode, INSN_ALIAS },
 {"csrrci",     0, INSN_CLASS_ZICSR, "d,E,Z", MATCH_CSRRCI, MASK_CSRRCI, match_opcode, 0 },
 {"csrrc",      0, INSN_CLASS_ZICSR, "d,E,s", MATCH_CSRRC, MASK_CSRRC, match_opcode, 0 },
@@ -2293,7 +2407,7 @@ const struct riscv_opcode riscv_opcodes[] =
 {"sfence.vma", 0, INSN_CLASS_I, "",    MATCH_SFENCE_VMA, MASK_SFENCE_VMA|MASK_RS1|MASK_RS2, match_opcode, INSN_ALIAS },
 {"sfence.vma", 0, INSN_CLASS_I, "s",   MATCH_SFENCE_VMA, MASK_SFENCE_VMA|MASK_RS2, match_opcode, INSN_ALIAS },
 {"sfence.vma", 0, INSN_CLASS_I, "s,t", MATCH_SFENCE_VMA, MASK_SFENCE_VMA, match_opcode, 0 },
-{"wfi",        0, INSN_CLASS_I, "",    MATCH_WFI, MASK_WFI, match_opcode, 0 },
+{"wfi",        0, INSN_CLASS_I_OR_XLROTBN, "", MATCH_WFI, MASK_WFI, match_opcode, 0 },
 
 /* Smctr/Ssctr instruction.  */
 {"sctrclr", 0, INSN_CLASS_SMCTR_OR_SSCTR, "", MATCH_SCTRCLR, MASK_SCTRCLR, match_opcode, 0 },
@@ -3578,6 +3692,67 @@ const struct riscv_opcode riscv_opcodes[] =
 {"fsriw",        64, INSN_CLASS_ZBT, "d,s,r,<", MATCH_FSRIW, MASK_FSRIW, match_opcode, 0},
 {"fsrw",         64, INSN_CLASS_ZBT, "d,s,r,t", MATCH_FSRW, MASK_FSRW, match_opcode, 0},
 {"fsrw",         64, INSN_CLASS_ZBT, "d,s,r,<", MATCH_FSRIW, MASK_FSRIW, match_opcode, INSN_ALIAS},
+
+/* lowRISC OTBN instructions */
+{"bn.add",        0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlsXlf", MATCH_BN_ADD, MASK_BN_ADD, match_opcode, 0},
+{"bn.addc",       0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlsXlf", MATCH_BN_ADDC, MASK_BN_ADDC, match_opcode, 0},
+{"bn.sub",        0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlsXlf", MATCH_BN_SUB, MASK_BN_SUB, match_opcode, 0},
+{"bn.subb",       0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlsXlf", MATCH_BN_SUBB, MASK_BN_SUBB, match_opcode, 0},
+{"bn.and",        0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlsXlf", MATCH_BN_AND, MASK_BN_AND, match_opcode, 0},
+{"bn.or",         0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlsXlf", MATCH_BN_OR, MASK_BN_OR, match_opcode, 0},
+{"bn.xor",        0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlsXlf", MATCH_BN_XOR, MASK_BN_XOR, match_opcode, 0},
+
+{"bn.mov",        0, INSN_CLASS_XLROTBN, "Xla,XlbXlZ", MATCH_BN_MOV, MASK_BN_MOV, match_opcode, 0},
+
+{"bn.not",        0, INSN_CLASS_XLROTBN, "Xla,XlsXlfXlB", MATCH_BN_NOT, MASK_BN_NOT, match_opcode, 0},
+
+{"bn.cmp",        0, INSN_CLASS_XLROTBN, "Xlb,XlsXlfXlA", MATCH_BN_CMP, MASK_BN_CMP, match_opcode, 0},
+{"bn.cmpb",       0, INSN_CLASS_XLROTBN, "Xlb,XlsXlfXlA", MATCH_BN_CMPB, MASK_BN_CMPB, match_opcode, 0},
+
+{"bn.addm",       0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlM", MATCH_BN_ADDM, MASK_BN_ADDM, match_opcode, 0},
+{"bn.subm",       0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlM", MATCH_BN_SUBM, MASK_BN_SUBM, match_opcode, 0},
+
+{"bn.addi",       0, INSN_CLASS_XLROTBN, "Xla,Xlb,XliXlf", MATCH_BN_ADDI, MASK_BN_ADDI, match_opcode, 0},
+{"bn.subi",       0, INSN_CLASS_XLROTBN, "Xla,Xlb,XliXlf", MATCH_BN_SUBI, MASK_BN_SUBI, match_opcode, 0},
+
+{"bn.wsrr",       0, INSN_CLASS_XLROTBN, "Xla,XlwXlBXlW", MATCH_BN_WSRR, MASK_BN_WSRR, match_opcode, 0},
+{"bn.wsrw",       0, INSN_CLASS_XLROTBN, "Xlw,XlbXlAXlW", MATCH_BN_WSRW, MASK_BN_WSRW, match_opcode, 0},
+
+{"bn.pack",       0, INSN_CLASS_XLROTBN, "Xla,Xlb,Xlc,XluXlP", MATCH_BN_PACK, MASK_BN_PACK, match_opcode, 0},
+{"bn.unpk",       0, INSN_CLASS_XLROTBN, "Xla,Xlb,Xlc,XluXlP", MATCH_BN_UNPK, MASK_BN_UNPK, match_opcode, 0},
+
+{"bn.sel",        0, INSN_CLASS_XLROTBN, "Xla,Xlb,Xlc,XlgXlG", MATCH_BN_SEL, MASK_BN_SEL, match_opcode, 0},
+
+{"bn.lid",        0, INSN_CLASS_XLROTBN, "Xld,Xlo(Xle)", MATCH_BN_LID, MASK_BN_LID, match_opcode, 0},
+{"bn.sid",        0, INSN_CLASS_XLROTBN, "Xld,Xlo(Xle)", MATCH_BN_SID, MASK_BN_SID, match_opcode, 0},
+
+{"loopi",         0, INSN_CLASS_XLROTBN, "Xln,Xlk", MATCH_LOOPI, MASK_LOOPI, match_opcode, 0},
+{"loop",          0, INSN_CLASS_XLROTBN, "s,XlkXlA", MATCH_LOOP, MASK_LOOP, match_opcode, 0},
+{"loop",          0, INSN_CLASS_XLROTBN, "Xln,Xlk", MATCH_LOOPI, MASK_LOOPI, match_opcode, INSN_ALIAS},
+
+{"bn.trn1.2q",    0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlT", MATCH_BN_TRN1_2Q, MASK_BN_TRN1_2Q, match_opcode, 0},
+{"bn.trn1.4d",    0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlT", MATCH_BN_TRN1_4D, MASK_BN_TRN1_4D, match_opcode, 0},
+{"bn.trn1.8s",    0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlT", MATCH_BN_TRN1_8S, MASK_BN_TRN1_8S, match_opcode, 0},
+{"bn.trn2.2q",    0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlT", MATCH_BN_TRN2_2Q, MASK_BN_TRN2_2Q, match_opcode, 0},
+{"bn.trn2.4d",    0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlT", MATCH_BN_TRN2_4D, MASK_BN_TRN2_4D, match_opcode, 0},
+{"bn.trn2.8s",    0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlT", MATCH_BN_TRN2_8S, MASK_BN_TRN2_8S, match_opcode, 0},
+
+{"bn.addv.8s",    0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlV", MATCH_BN_ADDV_8S, MASK_BN_ADDV_8S, match_opcode, 0},
+{"bn.addvm.8s",   0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlV", MATCH_BN_ADDVM_8S, MASK_BN_ADDVM_8S, match_opcode, 0},
+{"bn.subv.8s",    0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlV", MATCH_BN_SUBV_8S, MASK_BN_SUBV_8S, match_opcode, 0},
+{"bn.subvm.8s",   0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlV", MATCH_BN_SUBVM_8S, MASK_BN_SUBVM_8S, match_opcode, 0},
+{"bn.mulv.8s",    0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlX", MATCH_BN_MULV_8S, MASK_BN_MULV_8S, match_opcode, 0},
+{"bn.mulvm.8s",   0, INSN_CLASS_XLROTBN, "Xla,Xlb,XlcXlX", MATCH_BN_MULVM_8S, MASK_BN_MULVM_8S, match_opcode, 0},
+{"bn.mulvl.8s",   0, INSN_CLASS_XLROTBN, "Xla,Xlb,Xlc,XllXlY", MATCH_BN_MULVL_8S, MASK_BN_MULVL_8S, match_opcode, 0},
+{"bn.mulvml.8s",  0, INSN_CLASS_XLROTBN, "Xla,Xlb,Xlc,XllXlY", MATCH_BN_MULVML_8S, MASK_BN_MULVML_8S, match_opcode, 0},
+
+{"bn.mulqacc",      0, INSN_CLASS_XLROTBN, "Xlq,Xlr,XltXlAXlQ", MATCH_BN_MULQACC, MASK_BN_MULQACC, match_opcode, 0},
+{"bn.mulqacc.z",    0, INSN_CLASS_XLROTBN, "Xlq,Xlr,XltXlAXlQ", MATCH_BN_MULQACC_Z, MASK_BN_MULQACC_Z, match_opcode, 0},
+{"bn.mulqacc.wo",   0, INSN_CLASS_XLROTBN, "Xla,Xlq,Xlr,XltXlf", MATCH_BN_MULQACC_WO, MASK_BN_MULQACC_WO, match_opcode, 0},
+{"bn.mulqacc.wo.z", 0, INSN_CLASS_XLROTBN, "Xla,Xlq,Xlr,XltXlf", MATCH_BN_MULQACC_WO_Z, MASK_BN_MULQACC_WO_Z, match_opcode, 0},
+{"bn.mulqacc.so",   0, INSN_CLASS_XLROTBN, "Xlh,Xlq,Xlr,XltXlf", MATCH_BN_MULQACC_SO, MASK_BN_MULQACC_SO, match_opcode, 0},
+{"bn.mulqacc.so.z", 0, INSN_CLASS_XLROTBN, "Xlh,Xlq,Xlr,XltXlf", MATCH_BN_MULQACC_SO_Z, MASK_BN_MULQACC_SO_Z, match_opcode, 0},
+
 
 /* Terminate the list.  */
 {0, 0, INSN_CLASS_NONE, 0, 0, 0, 0, 0}

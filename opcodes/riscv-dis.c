@@ -80,6 +80,9 @@ static const char (*riscv_fpr_names)[NRC];
 /* If set, disassemble as most general instruction.  */
 static bool no_aliases = false;
 
+/* If set, disassemble with numeric GPR names.  */
+static bool numeric = false;
+
 /* If set, disassemble without checking architectire string, just like what
    we did at the beginning.  */
 static bool all_ext = false;
@@ -102,10 +105,7 @@ parse_riscv_dis_option_without_args (const char *option)
   if (strcmp (option, "no-aliases") == 0)
     no_aliases = true;
   else if (strcmp (option, "numeric") == 0)
-    {
-      riscv_gpr_names = riscv_gpr_names_numeric;
-      riscv_fpr_names = riscv_fpr_names_numeric;
-    }
+    numeric = true;
   else if (strcmp (option, "max") == 0)
     all_ext = true;
   else
@@ -230,7 +230,6 @@ maybe_print_address (struct riscv_private_data *pd, int base_reg, int offset,
 static void
 print_reg_list (disassemble_info *info, insn_t l)
 {
-  bool numeric = riscv_gpr_names == riscv_gpr_names_numeric;
   unsigned reg_list = (int)EXTRACT_OPERAND (REG_LIST, l);
   unsigned r_start = numeric ? X_S2 : X_S0;
   info->fprintf_styled_func (info->stream, dis_style_register,
@@ -760,6 +759,164 @@ print_insn_args (const char *oparg, insn_t l, bfd_vma pc, disassemble_info *info
 	case 'X': /* Vendor-specific operands.  */
 	  switch (*++oparg)
 	    {
+	    case 'l': /* Vendor-specific (lowRISC) operands.  */
+	      {
+		switch (*++oparg)
+		  {
+		  case 'A':
+		    break;
+		  case 'B':
+		    break;
+		  case 'G':
+		    break;
+		  case 'M':
+		    break;
+		  case 'P':
+		    break;
+		  case 'Q':
+		    break;
+		  case 'T':
+		    break;
+		  case 'V':
+		    break;
+		  case 'W':
+		    break;
+		  case 'X':
+		    break;
+		  case 'Y':
+		    break;
+		  case 'Z':
+		    break;
+		  case 'a':
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_lowrisc_otbn_wdr_names_numeric
+			     [EXTRACT_OPERAND (BN_WRD, l)]);
+		    break;
+		  case 'h':
+		    unsigned int hrd_regno
+		      = (EXTRACT_OPERAND (BN_WRD, l) << 1)
+			| EXTRACT_OPERAND (BN_WRD_HWSEL, l);
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_lowrisc_otbn_wdr_h_names_numeric[hrd_regno]);
+		    break;
+		  case 'b':
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_lowrisc_otbn_wdr_names_numeric
+			     [EXTRACT_OPERAND (BN_WRS1, l)]);
+		    break;
+		  case 'q':
+		    unsigned int q1_regno
+		      = (EXTRACT_OPERAND (BN_WRS1, l) << 2)
+			| EXTRACT_OPERAND (BN_WRS1_QWSEL, l);
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_lowrisc_otbn_wdr_q_names_numeric[q1_regno]);
+		    break;
+		  case 'c':
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_lowrisc_otbn_wdr_names_numeric
+			     [EXTRACT_OPERAND (BN_WRS2, l)]);
+		    break;
+		  case 'r':
+		    unsigned int q2_regno
+		      = (EXTRACT_OPERAND (BN_WRS2, l) << 2)
+			| EXTRACT_OPERAND (BN_WRS2_QWSEL, l);
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_lowrisc_otbn_wdr_q_names_numeric[q2_regno]);
+		    break;
+		  case 's':
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_lowrisc_otbn_wdr_names_numeric
+			     [EXTRACT_OPERAND (BN_WRS2, l)]);
+		    unsigned int shift_amount
+		      = EXTRACT_OPERAND (BN_SHIFT_AMOUNT, l) << 3;
+		    if (shift_amount != 0)
+		      {
+			print (info->stream, dis_style_text, " %s ",
+			       EXTRACT_OPERAND (BN_SHIFT_TYPE, l) ? ">>"
+								  : "<<");
+			print (info->stream, dis_style_immediate, "%d",
+			       shift_amount);
+		      }
+		    break;
+		  case 'd':
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_gpr_names[EXTRACT_OPERAND (BN_GRD_GRS2, l)]);
+		    if (EXTRACT_OPERAND (BN_INCD_INC2, l))
+		      print (info->stream, dis_style_text, "++");
+		    break;
+		  case 'e':
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_gpr_names[EXTRACT_OPERAND (BN_GRS_GRS1, l)]);
+		    if (EXTRACT_OPERAND (BN_INC_INC1, l))
+		      print (info->stream, dis_style_text, "++");
+		    break;
+		  case 'o':
+		    int offset = (EXTRACT_OPERAND (BN_OFF0_IMM1, l) << 5)
+				 | (EXTRACT_OPERAND (BN_LIDSID_OFF1, l) << 12);
+		    offset = (offset ^ 0x4000) - 0x4000;
+		    print (info->stream, dis_style_immediate, "%d", offset);
+		    break;
+		  case 'l':
+		    print (info->stream, dis_style_immediate, "%d",
+			   EXTRACT_OPERAND (BN_LANE, l));
+		    break;
+		  case 't':
+		    unsigned acc_shift_amount
+		      = EXTRACT_OPERAND (BN_ACC_SHIFT, l) << 6;
+		    print (info->stream, dis_style_immediate, "%d",
+			   acc_shift_amount);
+		    break;
+		  case 'u':
+		    unsigned pack_shift_amount
+		      = EXTRACT_OPERAND (BN_PACK_SHIFT, l) << 6;
+		    print (info->stream, dis_style_immediate, "%d",
+			   pack_shift_amount);
+		    break;
+		  case 'i':
+		    unsigned int immediate
+		      = EXTRACT_OPERAND (BN_ADDSUBI_IMM, l);
+		    print (info->stream, dis_style_immediate, "%d", immediate);
+		    break;
+		  case 'f':
+		    print (info->stream, dis_style_text, ",");
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_lowrisc_otbn_fg[EXTRACT_OPERAND (
+			     BN_FLAG_GROUP, l)]);
+		    break;
+		  case 'g':
+		    unsigned int sel_fg = EXTRACT_OPERAND (BN_FLAG_GROUP, l);
+		    unsigned int sel_flag = EXTRACT_OPERAND (BN_FLAG, l);
+		    unsigned int regno = ((sel_fg * 4) + sel_flag) + 4;
+		    print (info->stream, dis_style_register, "%s",
+			   riscv_lowrisc_otbn_sel_fg[regno]);
+		    break;
+		  case 'w':
+		    /* TODO: handle names properly */
+		    unsigned int wsr = EXTRACT_OPERAND (BN_WSR, l);
+		    print (info->stream, dis_style_register, "%d", wsr);
+		    break;
+		  case 'n':
+		    unsigned int iterations
+		      = EXTRACT_OPERAND (BN_LOOPI_ITER0, l)
+			| (EXTRACT_OPERAND (BN_LOOPI_ITER1, l) << 5);
+		    print (info->stream, dis_style_immediate, "%d",
+			   iterations);
+		    break;
+		  case 'k':
+		    unsigned int bodysize
+		      = EXTRACT_OPERAND (BN_LOOP_BODYSIZE, l) + 1;
+		    print (info->stream, dis_style_immediate, "%d", bodysize);
+		    /* Show the loop end address as a comment.  */
+		    pd->print_addr = pc + 4 + ((bfd_vma) bodysize << 2);
+		    if (xlen == 32)
+		      pd->print_addr = (bfd_vma) (uint32_t) pd->print_addr;
+		    pd->to_print_addr = true;
+		    break;
+		  default:
+		    goto undefined_modifier;
+		  }
+	      }
+	      break;
 	    case 't': /* Vendor-specific (T-head) operands.  */
 	      {
 		size_t n;
@@ -964,10 +1121,18 @@ riscv_disassemble_insn (bfd_vma memaddr,
 
       /* If arch has the Zfinx extension, replace FPR with GPR.  */
       if (riscv_subset_supports (&riscv_rps_dis, "zfinx"))
-	riscv_fpr_names = riscv_gpr_names;
+	riscv_fpr_names = (numeric
+			   ? riscv_gpr_names_numeric : riscv_gpr_names_abi);
       else
-	riscv_fpr_names = riscv_gpr_names == riscv_gpr_names_abi ?
-			  riscv_fpr_names_abi : riscv_fpr_names_numeric;
+	riscv_fpr_names = (numeric
+			   ? riscv_fpr_names_numeric : riscv_fpr_names_abi);
+
+      /* If arch has the Xlrotbn extension, always use numeric GPR names.  */
+      if (riscv_subset_supports (&riscv_rps_dis, "xlrotbn"))
+	riscv_gpr_names = riscv_gpr_names_numeric;
+      else
+	riscv_gpr_names = (numeric
+			   ? riscv_gpr_names_numeric : riscv_gpr_names_abi);
 
       for (; op->name; op++)
 	{
@@ -1539,7 +1704,8 @@ static struct
 } riscv_options[] =
 {
   { "numeric",
-    N_("Print numeric register names, rather than ABI names."),
+    N_("Print numeric register names, rather than ABI names. "
+       "`xlrotbn` objects always use numeric names."),
     RISCV_OPTION_ARG_NONE },
   { "no-aliases",
     N_("Disassemble only into canonical instructions."),

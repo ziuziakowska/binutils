@@ -106,6 +106,7 @@ enum riscv_csr_class
   CSR_CLASS_SSTC_AND_H_32,	/* Sstc RV32 only (with H) */
   CSR_CLASS_SSCTR,		/* Ssctr */
   CSR_CLASS_XTHEADVECTOR,	/* xtheadvector only */
+  CSR_CLASS_XLROTBN,		/* xlrotbn only */
 };
 
 /* This structure holds all restricted conditions for a CSR.  */
@@ -267,6 +268,7 @@ struct riscv_set_options
   int pic; /* Generate position-independent code.  */
   int rvc; /* Generate RVC code.  */
   int relax; /* Emit relocs the linker is allowed to relax.  */
+  int relax_specified; /* -mrelax specified on the command line directly.  */
   int arch_attr; /* Emit architecture and privileged elf attributes.  */
   int csr_check; /* Enable the CSR checking.  */
 };
@@ -276,6 +278,7 @@ static struct riscv_set_options riscv_opts =
   0, /* pic */
   0, /* rvc */
   1, /* relax */
+  0, /* relax_specified */
   DEFAULT_RISCV_ATTR, /* arch_attr */
   0, /* csr_check */
 };
@@ -960,6 +963,11 @@ enum reg_class
   RCLASS_FPR,
   RCLASS_VECR,
   RCLASS_VECM,
+  /* Xlrotbn. WDR registers.  */
+  RCLASS_WDR,
+  RCLASS_WDR_Q,
+  RCLASS_WDR_H,
+
   RCLASS_MAX,
 
   RCLASS_CSR
@@ -1162,6 +1170,10 @@ riscv_csr_address (const char *csr_name,
       break;
     case CSR_CLASS_XTHEADVECTOR:
       extension = "xtheadvector";
+      break;
+    case CSR_CLASS_XLROTBN:
+      is_rv32_only = true;
+      extension = "xlrotbn";
       break;
     default:
       as_bad (_("internal: bad RISC-V CSR class (0x%x)"), csr_class);
@@ -1678,6 +1690,119 @@ validate_riscv_insn (const struct riscv_opcode *opc, int length)
 	case 'X': /* Vendor-specific operands.  */
 	  switch (*++oparg)
 	    {
+	    case 'l': /* Vendor-specific (lowRISC) operands.  */
+	      {
+		switch (*++oparg)
+		  {
+		  case 'A': /* XlA: ignored wrd bits [11:7]  */
+		  case 'a': /* Xla: destination WDR  */
+		    USE_BITS (OP_MASK_BN_WRD, OP_SH_BN_WRD);
+		    break;
+		  case 'h': /* Xlh: destination WDR with hwsel  */
+		    USE_BITS (OP_MASK_BN_WRD, OP_SH_BN_WRD);
+		    USE_BITS (OP_MASK_BN_WRD_HWSEL, OP_SH_BN_WRD_HWSEL);
+		    break;
+		  case 'B': /* XlB: ignored wrs1 bits [19:15]  */
+		  case 'b': /* Xlb: first source WDR  */
+		    USE_BITS (OP_MASK_BN_WRS1, OP_SH_BN_WRS1);
+		    break;
+		  case 'q': /* Xlq: first source WDR with qwsel  */
+		    USE_BITS (OP_MASK_BN_WRS1, OP_SH_BN_WRS1);
+		    USE_BITS (OP_MASK_BN_WRS1_QWSEL, OP_SH_BN_WRS1_QWSEL);
+		    break;
+		  case 'Q': /* XlQ: bn.mulqacc{,.z} ignored bit 31  */
+		    USE_BITS (OP_MASK_BN_MULQACC_IGNORE,
+			      OP_SH_BN_MULQACC_IGNORE);
+		    break;
+		  case 'c': /* Xlc: second source WDR  */
+		    USE_BITS (OP_MASK_BN_WRS2, OP_SH_BN_WRS2);
+		    break;
+		  case 'r': /* Xlr: second source WDR with qwsel  */
+		    USE_BITS (OP_MASK_BN_WRS2, OP_SH_BN_WRS2);
+		    USE_BITS (OP_MASK_BN_WRS2_QWSEL, OP_SH_BN_WRS2_QWSEL);
+		    break;
+		  case 's': /* Xls: wrs2, with optional shift  */
+		    USE_BITS (OP_MASK_BN_WRS2, OP_SH_BN_WRS2);
+		    USE_BITS (OP_MASK_BN_SHIFT_TYPE, OP_SH_BN_SHIFT_TYPE);
+		    USE_BITS (OP_MASK_BN_SHIFT_AMOUNT, OP_SH_BN_SHIFT_AMOUNT);
+		    break;
+		  case 'd': /* Xld: grd/grs2 GPR, optional ++  */
+		    USE_BITS (OP_MASK_BN_GRD_GRS2, OP_SH_BN_GRD_GRS2);
+		    USE_BITS (OP_MASK_BN_INCD_INC2, OP_SH_BN_INCD_INC2);
+		    break;
+		  case 'e': /* Xle: grs/grs1 GPR, optional ++  */
+		    USE_BITS (OP_MASK_BN_GRS_GRS1, OP_SH_BN_GRS_GRS1);
+		    USE_BITS (OP_MASK_BN_INC_INC1, OP_SH_BN_INC_INC1);
+		    break;
+		  case 'l': /* Xll: bn.mulv{,m}l lane  */
+		    USE_BITS (OP_MASK_BN_LANE, OP_SH_BN_LANE);
+		    break;
+		  case 'o': /* Xlo: bn.lid, bn.sid offset  */
+		    USE_BITS (OP_MASK_BN_OFF0_IMM1, OP_SH_BN_OFF0_IMM1);
+		    USE_BITS (OP_MASK_BN_LIDSID_OFF1, OP_SH_BN_LIDSID_OFF1);
+		    break;
+		  case 't': /* Xlt: bn.mulqacc.* accumulator shift  */
+		    USE_BITS (OP_MASK_BN_ACC_SHIFT, OP_SH_BN_ACC_SHIFT);
+		    break;
+		  case 'u': /* Xlu: bn.pack, bn.unpk shift  */
+		    USE_BITS (OP_MASK_BN_PACK_SHIFT, OP_SH_BN_PACK_SHIFT);
+		    break;
+		  case 'i': /* Xli: bn.addi, bn.subi immediate  */
+		    USE_BITS (OP_MASK_BN_ADDSUBI_IMM, OP_SH_BN_ADDSUBI_IMM);
+		    break;
+		  case 'f': /* Xlf: optional flag group  */
+		    USE_BITS (OP_MASK_BN_FLAG_GROUP, OP_SH_BN_FLAG_GROUP);
+		    break;
+		  case 'g': /* Xlg: bn.sel flag group and flag  */
+		    USE_BITS (OP_MASK_BN_FLAG_GROUP, OP_SH_BN_FLAG_GROUP);
+		    USE_BITS (OP_MASK_BN_FLAG, OP_SH_BN_FLAG);
+		    break;
+		  case 'G': /* XlG: bn.sel ignored bits [30:27]  */
+		    USE_BITS (OP_MASK_BN_SEL_IGNORE, OP_SH_BN_SEL_IGNORE);
+		    break;
+		  case 'w': /* Xlw: bn.wsrr, bn.wsrw WSR  */
+		    USE_BITS (OP_MASK_BN_WSR, OP_SH_BN_WSR);
+		    break;
+		  case 'M': /* XlM: bn.addm/subm ignored [29:25], 31  */
+		    USE_BITS (OP_MASK_BN_ADDSUBM_IGNORE,
+			      OP_SH_BN_ADDSUBM_IGNORE);
+		    break;
+		  case 'P': /* XlP: pack/unpk ignored [26:25], 29, 31  */
+		    USE_BITS (OP_MASK_BN_PACKUNPK_IGNORE,
+			      OP_SH_BN_PACKUNPK_IGNORE);
+		    break;
+		  case 'T': /* XlT: bn.trn* ignored [29:27], 31  */
+		    USE_BITS (OP_MASK_BN_TRN_IGNORE, OP_SH_BN_TRN_IGNORE);
+		    break;
+		  case 'V': /* XlV: {add,sub}v{,m} ignored 31, 29, 27  */
+		    USE_BITS (OP_MASK_BN_ADDSUBV_IGNORE,
+			      OP_SH_BN_ADDSUBV_IGNORE);
+		    break;
+		  case 'W': /* XlW: bn.wsrr/wsrw ignored [30:28]  */
+		    USE_BITS (OP_MASK_BN_WSR_IGNORE, OP_SH_BN_WSR_IGNORE);
+		    break;
+		  case 'X': /* XlX: bn.mulv{,m} ignored [31:28]  */
+		    USE_BITS (OP_MASK_BN_MULV_IGNORE, OP_SH_BN_MULV_IGNORE);
+		    break;
+		  case 'Y': /* XlY: bn.mulv{,m}l ignored bit 31  */
+		    USE_BITS (OP_MASK_BN_MULVL_IGNORE, OP_SH_BN_MULVL_IGNORE);
+		    break;
+		  case 'Z': /* XlZ: bn.mov ignored [30:20]  */
+		    USE_BITS (OP_MASK_BN_MOV_IGNORE, OP_SH_BN_MOV_IGNORE);
+		    break;
+		  case 'n': /* Xln: loopi iterations  */
+		    USE_BITS (OP_MASK_BN_LOOPI_ITER0, OP_SH_BN_LOOPI_ITER0);
+		    USE_BITS (OP_MASK_BN_LOOPI_ITER1, OP_SH_BN_LOOPI_ITER1);
+		    break;
+		  case 'k': /* Xlk: loop, loopi body size  */
+		    USE_BITS (OP_MASK_BN_LOOP_BODYSIZE,
+			      OP_SH_BN_LOOP_BODYSIZE);
+		    break;
+		  default:
+		    goto unknown_validate_operand;
+		  }
+		break;
+	      }
 	    case 't': /* Vendor-specific (T-head) operands.  */
 	      {
 		size_t n;
@@ -1907,6 +2032,9 @@ md_begin (void)
   hash_reg_names (RCLASS_FPR, riscv_fpr_names_abi, NFPR);
   hash_reg_names (RCLASS_VECR, riscv_vecr_names_numeric, NVECR);
   hash_reg_names (RCLASS_VECM, riscv_vecm_names_numeric, NVECM);
+  hash_reg_names (RCLASS_WDR, riscv_lowrisc_otbn_wdr_names_numeric, NWDR);
+  hash_reg_names (RCLASS_WDR_H, riscv_lowrisc_otbn_wdr_h_names_numeric, NWDRH);
+  hash_reg_names (RCLASS_WDR_Q, riscv_lowrisc_otbn_wdr_q_names_numeric, NWDRQ);
   /* Add "fp" as an alias for "s0".  */
   hash_reg_name (RCLASS_GPR, "fp", 8);
 
@@ -1986,6 +2114,16 @@ append_insn (struct riscv_cl_insn *ip, expressionS *address_expr,
 			    address_expr->X_add_symbol,
 			    address_expr->X_add_number);
 	  return;
+	}
+      else if (reloc_type == BFD_RELOC_RISCV_VENDOR_LOWRISC_OTBN_LOOPI)
+	{
+	  /* Internal fixup, always resolved by md_apply_fix and never
+	     emitted as a relocation, so there is no howto to size it.  */
+	  ip->fixp = fix_new_exp (ip->frag, ip->where, 4, address_expr, false,
+				  reloc_type);
+
+	  ip->fixp->fx_tcbit = riscv_opts.relax;
+	  ip->fixp->tc_fix_data.source_macro = source_macro;
 	}
       else
 	{
@@ -3981,6 +4119,336 @@ riscv_ip (char *str, struct riscv_cl_insn *ip, expressionS *imm_expr,
 	    case 'X': /* Vendor-specific operands.  */
 	      switch (*++oparg)
 		{
+		case 'l': /* Vendor-specific (lowRISC) operands.  */
+		  {
+		    switch (*++oparg)
+		      {
+		      case 'A': /* XlA: ignored wrd bits [11:7]  */
+			continue;
+		      case 'B': /* XlB: ignored wrs1 bits [19:15]  */
+			continue;
+		      case 'G': /* XlG: bn.sel ignored bits [30:27]  */
+			continue;
+		      case 'M': /* XlM: bn.addm/subm ignored [29:25], 31  */
+			continue;
+		      case 'P': /* XlP: pack/unpk ignored [26:25], 29, 31  */
+			continue;
+		      case 'Q': /* XlQ: bn.mulqacc{,.z} ignored bit 31  */
+			continue;
+		      case 'T': /* XlT: bn.trn* ignored [29:27], 31  */
+			continue;
+		      case 'V': /* XlV: {add,sub}v{,m} ignored 31, 29, 27  */
+			continue;
+		      case 'W': /* XlW: bn.wsrr/wsrw ignored [30:28]  */
+			continue;
+		      case 'X': /* XlX: bn.mulv{,m} ignored [31:28]  */
+			continue;
+		      case 'Y': /* XlY: bn.mulv{,m}l ignored bit 31  */
+			continue;
+		      case 'Z': /* XlZ: bn.mov ignored [30:20]  */
+			continue;
+		      case 'a': /* Xla: destination WDR  */
+		      case 'b': /* Xlb: first source WDR  */
+		      case 'c': /* Xlc: second source WDR  */
+			{
+			  if (!reg_lookup (&asarg, RCLASS_WDR, &regno))
+			    break;
+			  if (*oparg == 'a')
+			    INSERT_OPERAND (BN_WRD, *ip, regno);
+			  else if (*oparg == 'b')
+			    INSERT_OPERAND (BN_WRS1, *ip, regno);
+			  else
+			    INSERT_OPERAND (BN_WRS2, *ip, regno);
+			}
+			continue;
+
+		      case 'd': /* Xld: grd/grs2 GPR, optional ++  */
+		      case 'e': /* Xle: grs/grs1 GPR, optional ++  */
+			{
+			  if (!reg_lookup (&asarg, RCLASS_GPR, &regno))
+			    break;
+			  if (*oparg == 'd')
+			    INSERT_OPERAND (BN_GRD_GRS2, *ip, regno);
+			  else
+			    INSERT_OPERAND (BN_GRS_GRS1, *ip, regno);
+
+			  if (*asarg == '+')
+			    {
+			      asarg++;
+			      if (*asarg == '+')
+				{
+				  asarg++;
+
+				  if (*oparg == 'd')
+				    {
+				      INSERT_OPERAND (BN_INCD_INC2, *ip, 1);
+				    }
+				  else
+				    {
+				      if (EXTRACT_OPERAND (BN_INCD_INC2,
+							   (*ip).insn_opcode))
+					{
+					  as_bad (_(
+					    "cannot specify both grd/grs2 and "
+					    "grs/grs1 post-increments"));
+					}
+				      INSERT_OPERAND (BN_INC_INC1, *ip, 1);
+				    }
+				}
+			      else
+				{
+				  /* Missing second '+'  */
+				  break;
+				}
+			    }
+			}
+			continue;
+
+		      case 'h': /* Xlh: destination WDR with hwsel  */
+			{
+			  if (!reg_lookup (&asarg, RCLASS_WDR_H, &regno))
+			    break;
+			  unsigned int wrd = regno >> 1;
+			  unsigned int hwsel = regno & 0x1;
+			  INSERT_OPERAND (BN_WRD, *ip, wrd);
+			  INSERT_OPERAND (BN_WRD_HWSEL, *ip, hwsel);
+			}
+			continue;
+
+		      case 'q': /* Xlq: first source WDR with qwsel  */
+		      case 'r': /* Xlr: second source WDR with qwsel  */
+			{
+			  if (!reg_lookup (&asarg, RCLASS_WDR_Q, &regno))
+			    break;
+			  unsigned int wrs = regno >> 2;
+			  unsigned int qwsel = regno & 0x3;
+			  if (*oparg == 'q')
+			    {
+			      INSERT_OPERAND (BN_WRS1, *ip, wrs);
+			      INSERT_OPERAND (BN_WRS1_QWSEL, *ip, qwsel);
+			    }
+			  else
+			    {
+			      INSERT_OPERAND (BN_WRS2, *ip, wrs);
+			      INSERT_OPERAND (BN_WRS2_QWSEL, *ip, qwsel);
+			    }
+			}
+			continue;
+
+		      case 's': /* Xls: wrs2, with optional shift  */
+			{
+			  if (!reg_lookup (&asarg, RCLASS_WDR, &regno))
+			    break;
+			  INSERT_OPERAND (BN_WRS2, *ip, regno);
+
+			  unsigned long shift_type = 0;
+			  bool has_shift = false;
+			  if ((*asarg == '>') && (*(asarg + 1) == '>'))
+			    {
+			      asarg += 2;
+			      shift_type = 1;
+			      has_shift = true;
+			    }
+			  else if ((*asarg == '<') && (*(asarg + 1) == '<'))
+			    {
+			      asarg += 2;
+			      has_shift = true;
+			    }
+			  INSERT_OPERAND (BN_SHIFT_TYPE, *ip, shift_type);
+
+			  if (has_shift)
+			    {
+			      my_getExpression (imm_expr, asarg);
+			      check_absolute_expr (ip, imm_expr, false);
+			      unsigned int shift_amount
+				= imm_expr->X_add_number;
+			      if ((shift_amount & 0x7) != 0
+				  || shift_amount > 248)
+				as_bad (_("improper shift amount (%u)"),
+					shift_amount);
+			      imm_expr->X_op = O_absent;
+			      asarg = expr_parse_end;
+			      INSERT_OPERAND (BN_SHIFT_AMOUNT, *ip,
+					      shift_amount >> 3);
+			    }
+			}
+			continue;
+
+		      case 'l': /* Xll: bn.mulv{,m}l lane  */
+			{
+			  my_getExpression (imm_expr, asarg);
+			  check_absolute_expr (ip, imm_expr, false);
+			  unsigned int lane = imm_expr->X_add_number;
+			  if (lane > 7)
+			    as_bad (_("improper lane (%u)"), lane);
+			  imm_expr->X_op = O_absent;
+			  asarg = expr_parse_end;
+			  INSERT_OPERAND (BN_LANE, *ip, lane);
+			}
+			continue;
+
+		      case 'o': /* Xlo: bn.lid, bn.sid offset  */
+			{
+			  if (riscv_handle_implicit_zero_offset (imm_expr,
+								 asarg))
+			    continue;
+
+			  my_getExpression (imm_expr, asarg);
+			  check_absolute_expr (ip, imm_expr, false);
+			  int offset = imm_expr->X_add_number;
+			  if ((offset > 16352) || (offset < -16384)
+			      || (offset & 0x1f) != 0)
+			    as_bad (_("improper immediate (%d)"), offset);
+			  imm_expr->X_op = O_absent;
+			  asarg = expr_parse_end;
+			  unsigned int off0
+			    = (offset >> 5) & OP_MASK_BN_OFF0_IMM1;
+			  unsigned int off1
+			    = (offset >> 12) & OP_MASK_BN_LIDSID_OFF1;
+			  INSERT_OPERAND (BN_OFF0_IMM1, *ip, off0);
+			  INSERT_OPERAND (BN_LIDSID_OFF1, *ip, off1);
+			}
+			continue;
+
+		      case 't': /* Xlt: bn.mulqacc.* accumulator shift  */
+			{
+			  my_getExpression (imm_expr, asarg);
+			  check_absolute_expr (ip, imm_expr, false);
+			  unsigned int immediate = imm_expr->X_add_number;
+			  if ((immediate & 0x3f) != 0 || immediate > 192)
+			    as_bad (_("improper immediate (%u)"), immediate);
+			  imm_expr->X_op = O_absent;
+			  asarg = expr_parse_end;
+			  INSERT_OPERAND (BN_ACC_SHIFT, *ip, immediate >> 6);
+			}
+			continue;
+
+		      case 'u': /* Xlu: bn.pack, bn.unpk shift  */
+			{
+			  my_getExpression (imm_expr, asarg);
+			  check_absolute_expr (ip, imm_expr, false);
+			  unsigned int immediate = imm_expr->X_add_number;
+			  if ((immediate & 0x3f) != 0 || immediate > 192)
+			    as_bad (_("improper immediate (%u)"), immediate);
+			  imm_expr->X_op = O_absent;
+			  asarg = expr_parse_end;
+			  INSERT_OPERAND (BN_PACK_SHIFT, *ip, immediate >> 6);
+			}
+			continue;
+
+		      case 'i': /* Xli: bn.addi, bn.subi immediate  */
+			{
+			  my_getExpression (imm_expr, asarg);
+			  check_absolute_expr (ip, imm_expr, false);
+			  unsigned int immediate = imm_expr->X_add_number;
+			  if (immediate > 1023)
+			    as_bad (_("improper immediate (%u)"), immediate);
+			  imm_expr->X_op = O_absent;
+			  asarg = expr_parse_end;
+			  INSERT_OPERAND (BN_ADDSUBI_IMM, *ip, immediate);
+			}
+			continue;
+
+		      case 'f': /* Xlf: optional flag group  */
+			{
+			  if (*asarg == '\0')
+			    {
+			      /* Optional, so fine.  */
+			      continue;
+			    }
+			  else if (*asarg == ',' && asarg++
+				   && arg_lookup (&asarg,
+						  riscv_lowrisc_otbn_fg,
+						  ARRAY_SIZE (
+						    riscv_lowrisc_otbn_fg),
+						  &regno))
+			    {
+			      INSERT_OPERAND (BN_FLAG_GROUP, *ip, regno);
+			      continue;
+			    }
+			  /* Bad argument.  */
+			  break;
+			}
+			continue;
+
+		      case 'g': /* Xlg: bn.sel flag group and flag  */
+			{
+			  if (arg_lookup (&asarg, riscv_lowrisc_otbn_sel_fg,
+					  ARRAY_SIZE (
+					    riscv_lowrisc_otbn_sel_fg),
+					  &regno))
+			    {
+			      INSERT_OPERAND (
+				BN_FLAG, *ip,
+				riscv_lowrisc_otbn_sel_fg_to_flag[regno]);
+			      INSERT_OPERAND (
+				BN_FLAG_GROUP, *ip,
+				riscv_lowrisc_otbn_sel_fg_to_group[regno]);
+			      continue;
+			    }
+			  /* Bad argument.  */
+			  break;
+			}
+			continue;
+
+		      case 'w': /* Xlw: bn.wsrr, bn.wsrw WSR  */
+			{
+			  my_getExpression (imm_expr, asarg);
+			  check_absolute_expr (ip, imm_expr, false);
+			  unsigned int wsr = imm_expr->X_add_number;
+			  if (wsr > 255)
+			    as_bad (_("improper WSR number (%u)"), wsr);
+			  imm_expr->X_op = O_absent;
+			  asarg = expr_parse_end;
+			  INSERT_OPERAND (BN_WSR, *ip, wsr);
+			}
+			continue;
+
+		      case 'n': /* Xln: loopi iterations  */
+			{
+			  my_getExpression (imm_expr, asarg);
+			  check_absolute_expr (ip, imm_expr, false);
+			  unsigned int iterations = imm_expr->X_add_number;
+			  if (iterations > 1023)
+			    as_bad (_("improper loop iterations (%u)"),
+				    iterations);
+			  imm_expr->X_op = O_absent;
+			  asarg = expr_parse_end;
+			  INSERT_OPERAND (BN_LOOPI_ITER0, *ip,
+					  iterations & OP_MASK_BN_LOOPI_ITER0);
+			  INSERT_OPERAND (BN_LOOPI_ITER1, *ip,
+					  (iterations >> 5)
+					    & OP_MASK_BN_LOOPI_ITER1);
+			}
+			continue;
+
+		      case 'k': /* Xlk: loop, loopi body size  */
+			{
+			  my_getExpression (imm_expr, asarg);
+			  if (imm_expr->X_op == O_symbol)
+			    {
+			      /* Loop end label, resolved in md_apply_fix.  */
+			      *imm_reloc
+				= BFD_RELOC_RISCV_VENDOR_LOWRISC_OTBN_LOOPI;
+			      asarg = expr_parse_end;
+			      continue;
+			    }
+			  check_absolute_expr (ip, imm_expr, false);
+			  unsigned int bodysize = imm_expr->X_add_number;
+			  if (bodysize < 1 || bodysize > 4096)
+			    as_bad (_("improper loop body size (%u)"),
+				    bodysize);
+			  imm_expr->X_op = O_absent;
+			  asarg = expr_parse_end;
+			  INSERT_OPERAND (BN_LOOP_BODYSIZE, *ip, bodysize - 1);
+			}
+			continue;
+
+		      default:
+			goto unknown_riscv_ip_operand;
+		      }
+		    break;
+		  }
 		case 't': /* Vendor-specific (T-head) operands.  */
 		  {
 		    size_t n;
@@ -4444,6 +4912,7 @@ md_parse_option (int c, const char *arg)
       break;
 
     case OPTION_RELAX:
+      riscv_opts.relax_specified = true;
       riscv_opts.relax = true;
       break;
 
@@ -4510,6 +4979,13 @@ riscv_after_parse_args (void)
     riscv_set_default_priv_spec (DEFAULT_RISCV_PRIV_SPEC);
 
   riscv_set_arch (default_arch_with_ext);
+
+  if (riscv_subset_supports (&riscv_rps_as, "xlrotbn"))
+    {
+      if (riscv_opts.relax_specified)
+	as_fatal (_("`xlrotbn' does not support relax"));
+      riscv_opts.relax = false;
+    }
 
   /* If the CIE to be produced has not been overridden on the command line,
      then produce version 3 by default.  This allows us to use the full
@@ -4872,6 +5348,57 @@ md_apply_fix (fixS *fixP, valueT *valP, segT seg)
     case BFD_RELOC_RISCV_ALIGN:
       break;
 
+    case BFD_RELOC_RISCV_VENDOR_LOWRISC_OTBN_LOOPI:
+      /* lowRISC OTBN loop body size.  The symbol labels the instruction
+	 directly after the last instruction of the loop body.  This is
+	 always resolved here and never emitted as a relocation.  */
+      {
+	offsetT bodysize;
+
+	if (fixP->fx_addsy == NULL)
+	  /* Absolute symbol resolved late, the value is the body size.  */
+	  bodysize = *valP;
+	else if (S_IS_DEFINED (fixP->fx_addsy)
+		 && S_GET_SEGMENT (fixP->fx_addsy) == seg)
+	  {
+	    bfd_vma target = S_GET_VALUE (fixP->fx_addsy) + *valP;
+	    offsetT delta = target - (md_pcrel_from (fixP) + 4);
+
+	    if ((delta & 3) != 0)
+	      {
+		as_bad_where (fixP->fx_file, fixP->fx_line,
+			      _("loop end label is not instruction aligned"));
+		fixP->fx_done = 1;
+		break;
+	      }
+	    bodysize = delta >> 2;
+	  }
+	else
+	  {
+	    as_bad_where (fixP->fx_file, fixP->fx_line,
+			  _("loop end label must be defined in the "
+			    "same section"));
+	    fixP->fx_done = 1;
+	    break;
+	  }
+
+	if (bodysize > 4096)
+	  as_bad_where (fixP->fx_file, fixP->fx_line,
+			_("loop body too large (%" PRId64 " > 4096)"),
+			(int64_t) bodysize);
+	else if (bodysize < 1)
+	  as_bad_where (fixP->fx_file, fixP->fx_line,
+			_("improper loop body size (%" PRId64 ")"),
+			(int64_t) bodysize);
+	else
+	  bfd_putl32 (bfd_getl32 (buf)
+		      | (((bodysize - 1) & OP_MASK_BN_LOOP_BODYSIZE)
+			 << OP_SH_BN_LOOP_BODYSIZE),
+		      buf);
+	fixP->fx_done = 1;
+      }
+      break;
+
     default:
       /* We ignore generic BFD relocations we don't know about.  */
       if (bfd_reloc_type_lookup (stdoutput, fixP->fx_r_type) != NULL)
@@ -4965,7 +5492,11 @@ s_riscv_option (int x ATTRIBUTE_UNUSED)
   else if (strcmp (name, "nopic") == 0)
     riscv_opts.pic = false;
   else if (strcmp (name, "relax") == 0)
-    riscv_opts.relax = true;
+    {
+      if (riscv_subset_supports (&riscv_rps_as, "xlrotbn"))
+	as_bad (_("`xlrotbn' does not support relax"));
+      riscv_opts.relax = true;
+    }
   else if (strcmp (name, "norelax") == 0)
     riscv_opts.relax = false;
   else if (strcmp (name, "csr-check") == 0)
@@ -5386,8 +5917,8 @@ RISC-V options:\n\
   -misa-spec=ISAspec          set the RISC-V ISA spec (2.2, 20190608, 20191213)\n\
   -mpriv-spec=PRIVspec        set the RISC-V privilege spec (1.10, 1.11, 1.12)\n\
   -mabi=ABI                   set the RISC-V ABI\n\
-  -mrelax                     enable relax (default)\n\
-  -mno-relax                  disable relax\n\
+  -mrelax                     enable relax (default, except when assembling for OTBN)\n\
+  -mno-relax                  disable relax (always enabled when assembling for OTBN)\n\
   -march-attr                 generate RISC-V arch attribute\n\
   -mno-arch-attr              don't generate RISC-V arch attribute\n\
   -mcsr-check                 enable the csr ISA and privilege spec version checks\n\

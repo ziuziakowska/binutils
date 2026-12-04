@@ -383,6 +383,111 @@ static inline unsigned int riscv_insn_length (insn_t insn)
 #define OP_MASK_XSO1            0x1
 #define OP_SH_XSO1              26
 
+/* lowRISC OTBN fields.  */
+/* wrd: destination WDR  */
+#define OP_MASK_BN_WRD			0x1f
+#define OP_SH_BN_WRD			7
+/* wrs1: first source WDR  */
+#define OP_MASK_BN_WRS1			0x1f
+#define OP_SH_BN_WRS1			15
+/* wrs2: second source WDR  */
+#define OP_MASK_BN_WRS2			0x1f
+#define OP_SH_BN_WRS2			20
+/* shift type: direction of shift to apply to wrs2  */
+#define OP_MASK_BN_SHIFT_TYPE		0x1
+#define OP_SH_BN_SHIFT_TYPE		30
+/* shift amount: amount to shift wrs2  */
+#define OP_MASK_BN_SHIFT_AMOUNT		0x1f
+#define OP_SH_BN_SHIFT_AMOUNT		25
+/* wrs1_qwsel  */
+#define OP_MASK_BN_WRS1_QWSEL		0x3
+#define OP_SH_BN_WRS1_QWSEL		25
+/* wrs2_qwsel  */
+#define OP_MASK_BN_WRS2_QWSEL		0x3
+#define OP_SH_BN_WRS2_QWSEL		27
+/* wrd_hwsel  */
+#define OP_MASK_BN_WRD_HWSEL		0x1
+#define OP_SH_BN_WRD_HWSEL		29
+/* flag group  */
+#define OP_MASK_BN_FLAG_GROUP		0x1
+#define OP_SH_BN_FLAG_GROUP		31
+/* flag  */
+#define OP_MASK_BN_FLAG			0x3
+#define OP_SH_BN_FLAG			25
+/* lane  */
+#define OP_MASK_BN_LANE			0x7
+#define OP_SH_BN_LANE			28
+/* grd/grs2  */
+#define OP_MASK_BN_GRD_GRS2		0x1f
+#define OP_SH_BN_GRD_GRS2		20
+/* grd/grs2 increment bit  */
+#define OP_MASK_BN_INCD_INC2		0x1
+#define OP_SH_BN_INCD_INC2		7
+/* grs/grs1  */
+#define OP_MASK_BN_GRS_GRS1		0x1f
+#define OP_SH_BN_GRS_GRS1		15
+/* grs/grs1 increment bit  */
+#define OP_MASK_BN_INC_INC1		0x1
+#define OP_SH_BN_INC_INC1		8
+/* off_0 immediate value for bn.lid, bn.sid,
+   imm_1 immediate value for bn.rshi  */
+#define OP_MASK_BN_OFF0_IMM1		0x7f
+#define OP_SH_BN_OFF0_IMM1		25
+/* immediate value for bn.lid, bn.sid, off_1  */
+#define OP_MASK_BN_LIDSID_OFF1		0x7
+#define OP_SH_BN_LIDSID_OFF1		9
+/* wsr: WSR for bn.wsrr, bn.wsrw instructions  */
+#define OP_MASK_BN_WSR			0xff
+#define OP_SH_BN_WSR			20
+/* immediate value for bn.addi, bn.subi instructions  */
+#define OP_MASK_BN_ADDSUBI_IMM		0x3ff
+#define OP_SH_BN_ADDSUBI_IMM		20
+/* accumulator shift for bn.mulqacc.* instructions  */
+#define OP_MASK_BN_ACC_SHIFT		0x3
+#define OP_SH_BN_ACC_SHIFT		13
+/* shift for bn.pack, bn.unpk instructions  */
+#define OP_MASK_BN_PACK_SHIFT		0x3
+#define OP_SH_BN_PACK_SHIFT		27
+/* ignored bits for bn.addm, bn.subm instructions  */
+#define OP_MASK_BN_ADDSUBM_IGNORE	0x5f
+#define OP_SH_BN_ADDSUBM_IGNORE		25
+/* ignored bits for bn.pack, bn.unpk instructions  */
+#define OP_MASK_BN_PACKUNPK_IGNORE	0x53
+#define OP_SH_BN_PACKUNPK_IGNORE	25
+/* ignored bits for bn.trn1.*, bn.trn2.* instructions  */
+#define OP_MASK_BN_TRN_IGNORE		0x17
+#define OP_SH_BN_TRN_IGNORE		27
+/* ignored bits for the bn.wsrr, bn.wsrw instructions  */
+#define OP_MASK_BN_WSR_IGNORE		0x7
+#define OP_SH_BN_WSR_IGNORE		28
+/* ignored bits for the bn.sel instruction  */
+#define OP_MASK_BN_SEL_IGNORE		0xf
+#define OP_SH_BN_SEL_IGNORE		27
+/* ignored bits for the bn.mulqacc, bn.mulqacc.z instructions  */
+#define OP_MASK_BN_MULQACC_IGNORE	0x1
+#define OP_SH_BN_MULQACC_IGNORE		31
+/* ignored bits for bn.{add,sub}v{,m} instructions  */
+#define OP_MASK_BN_ADDSUBV_IGNORE	0x15
+#define OP_SH_BN_ADDSUBV_IGNORE		27
+/* ignored bits for bn.mulv{,m} instructions  */
+#define OP_MASK_BN_MULV_IGNORE		0xf
+#define OP_SH_BN_MULV_IGNORE		28
+/* ignored bits for bn.mulv{,m}l instructions  */
+#define OP_MASK_BN_MULVL_IGNORE		0x1
+#define OP_SH_BN_MULVL_IGNORE		31
+/* ignored bits for bn.mov instruction  */
+#define OP_MASK_BN_MOV_IGNORE		0x7ff
+#define OP_SH_BN_MOV_IGNORE		20
+/* low bits of iterations for loopi instruction, iterations[4:0]  */
+#define OP_MASK_BN_LOOPI_ITER0		0x1f
+#define OP_SH_BN_LOOPI_ITER0		7
+/* high bits of iterations for loopi instruction, iterations[9:5]  */
+#define OP_MASK_BN_LOOPI_ITER1		0x1f
+#define OP_SH_BN_LOOPI_ITER1		15
+/* body size for loop, loopi instructions, encoded as bodysize - 1  */
+#define OP_MASK_BN_LOOP_BODYSIZE	0xfff
+#define OP_SH_BN_LOOP_BODYSIZE		20
+
 /* ABI names for selected x-registers.  */
 
 #define X_RA 1
@@ -404,6 +509,11 @@ static inline unsigned int riscv_insn_length (insn_t insn)
 
 #define NGPR 32
 #define NFPR 32
+
+/* Xlrotbn - number of WDRs, as well as their quarters and halves.  */
+#define NWDR 32
+#define NWDRQ 128
+#define NWDRH 64
 
 /* These fake label defines are use by both the assembler, and
    libopcodes.  The assembler uses this when it needs to generate a fake
@@ -673,7 +783,7 @@ enum riscv_seg_mstate
   MAP_INSN,		/* Instructions.  */
 };
 
-#define NRC (4 + 1)     /* Max characters in register names, incl nul.  */
+#define NRC (5 + 1)     /* Max characters in register names, incl nul.  */
 
 extern const char riscv_gpr_names_numeric[NGPR][NRC];
 extern const char riscv_gpr_names_abi[NGPR][NRC];
@@ -689,6 +799,14 @@ extern const char * const riscv_vta[2];
 extern const char * const riscv_vma[2];
 extern const char * const riscv_th_vlen[4];
 extern const char * const riscv_th_vediv[4];
+extern const char riscv_lowrisc_otbn_wdr_names_numeric[NWDR][NRC];
+extern const char riscv_lowrisc_otbn_wdr_q_names_numeric[NWDRQ][NRC];
+extern const char riscv_lowrisc_otbn_wdr_h_names_numeric[NWDRH][NRC];
+extern const char * const riscv_lowrisc_otbn_fg[2];
+extern const char * const riscv_lowrisc_otbn_wsr[8];
+extern const char * const riscv_lowrisc_otbn_sel_fg[12];
+extern const int riscv_lowrisc_otbn_sel_fg_to_group[12];
+extern const int riscv_lowrisc_otbn_sel_fg_to_flag[12];
 extern const char * const riscv_fli_symval[32];
 extern const float riscv_fli_numval[32];
 
